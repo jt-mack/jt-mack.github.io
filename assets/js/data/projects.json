@@ -1,16 +1,21 @@
 [
   {
     "title": "pipIQ",
-    "description": "An AI-powered enterprise knowledge platform that lets teams chat with their documents. Built with a tool-calling agent architecture, RAG workflows, PII protection, multi-tenant isolation, and LLM evaluation/optimization",
+    "description": "An AI-powered platform for working with organizational knowledge while protecting sensitive information.",
+    "challenge": "Make AI useful for internal documents, with privacy, data access, and accuracy treated as part of the work.",
+    "contribution": "Led development of the platform, including retrieval workflows, agent behavior, privacy protections, and application design.",
+    "takeaway": "Useful AI takes more than connecting a model to an application.",
     "url": "https://pipiq.com/",
-    "repo": "https://github.com/tarkdev",
-    "tags": ["Agentic AI", "Vector DB", "Haystack"]
+    "tags": ["AI engineering", "solution architecture", "data privacy", "RAG"]
   },
   {
-    "title":"College Football Stats",
-    "description":"A passion project around my love of College Football. View teams, records, upcoming games, key player statistics and more..",
-    "url":"https://cfb-stats.onrender.com/",
-    "repo":"https://github.com/jt-mack/cfb_stats",
-    "tags":["React","Node","Express"]
+    "title": "College Football Stats",
+    "description": "A passion project built around making college football information easier to explore in one place.",
+    "challenge": "Checking multiple sites for team records, games, and player statistics was unnecessarily cumbersome.",
+    "contribution": "Designed and built a web application that brings these statistics into one experience.",
+    "takeaway": "Some of the most enjoyable projects start with a problem you personally want solved.",
+    "url": "https://cfb-stats.onrender.com/",
+    "repo": "https://github.com/jt-mack/cfb_stats",
+    "tags": ["React", "Node.js", "Express", "data integration"]
   }
 ]
