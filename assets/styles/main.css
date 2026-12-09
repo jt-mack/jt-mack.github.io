@@ -313,14 +313,14 @@ a:hover { text-decoration-color: var(--red); }
 .section-head,
 .notes-head,
 .approach-intro,
-.life-intro {
+.life-copy {
   max-width: 38rem;
   margin-bottom: 48px;
 }
 
 .section h2,
 .approach-intro h2,
-.life-intro h2,
+.life-copy h2,
 .notes-head h2,
 .contact h2 {
   font-size: clamp(1.85rem, 1.3rem + 2vw, 2.75rem);
@@ -328,7 +328,7 @@ a:hover { text-decoration-color: var(--red); }
 }
 
 .section-lead,
-.life-intro p {
+.life-copy p {
   margin: 0;
   color: var(--ink-muted);
   font-size: 1.05rem;
@@ -382,29 +382,10 @@ a:hover { text-decoration-color: var(--red); }
   max-width: 42ch;
 }
 
-.capabilities {
-  margin: 56px 0 0;
-  padding: 28px 0 0;
-  border-top: 1px solid var(--stone);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 48px;
-}
-
-.capabilities div { margin: 0; }
-.capabilities dt {
-  font-weight: 600;
-  font-size: 0.92rem;
-  margin: 0 0 2px;
-}
-.capabilities dd {
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
-}
-
 .work-note {
-  margin: 40px 0 0;
+  margin: 48px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--stone);
   max-width: 62ch;
   color: var(--ink-muted);
   font-family: var(--font-serif);
@@ -539,35 +520,7 @@ a:hover { text-decoration-color: var(--red); }
 /* ============================================================
    Life
    ============================================================ */
-.life-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 48px 72px;
-  align-items: start;
-}
-
-.life-intro { margin-bottom: 0; }
-
-.interests {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.interests li {
-  padding: 22px 0;
-  border-top: 1px solid var(--stone);
-}
-.interests li:last-child { border-bottom: 1px solid var(--stone); }
-
-.interests h3 {
-  margin: 0 0 6px;
-  font-size: 1.35rem;
-}
-.interests p {
-  margin: 0;
-  color: var(--ink-muted);
-}
+.life-copy { margin-bottom: 0; }
 
 /* ============================================================
    Contact
@@ -659,21 +612,17 @@ html.js-reveal .reveal.visible {
   .section { padding: 72px 0; }
 
   .principles,
-  .capabilities,
   .project--lead,
   .project--secondary,
-  .notes,
-  .life-grid {
+  .notes {
     grid-template-columns: 1fr;
     gap: 0;
   }
 
   .principles li { padding: 22px 0; }
-  .capabilities { gap: 16px; margin-top: 40px; }
   .project--lead,
   .project--secondary { gap: 20px; }
   .notes { gap: 36px; }
-  .life-intro { margin-bottom: 28px; }
   .notes-head { margin-top: 64px; }
 
   #navToggle { display: inline-flex; }

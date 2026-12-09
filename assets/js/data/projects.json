@@ -3,10 +3,15 @@
     "title": "pipIQ",
     "description": "An AI-powered platform for working with organizational knowledge while protecting sensitive information.",
     "challenge": "Make AI useful for internal documents, with privacy, data access, and accuracy treated as part of the work.",
-    "contribution": "Led development of the platform, including retrieval workflows, agent behavior, privacy protections, and application design.",
+    "contribution": "Development of the platform, including retrieval workflows, agent behavior, privacy protections, and application design.",
     "takeaway": "Useful AI takes more than connecting a model to an application.",
     "url": "https://pipiq.com/",
-    "tags": ["AI engineering", "solution architecture", "data privacy", "RAG"]
+    "tags": [
+      "AI engineering",
+      "solution architecture",
+      "data privacy",
+      "RAG"
+    ]
   },
   {
     "title": "College Football Stats",
@@ -16,6 +21,11 @@
     "takeaway": "Some of the most enjoyable projects start with a problem you personally want solved.",
     "url": "https://cfb-stats.onrender.com/",
     "repo": "https://github.com/jt-mack/cfb_stats",
-    "tags": ["React", "Node.js", "Express", "data integration"]
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "data integration"
+    ]
   }
 ]
