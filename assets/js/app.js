@@ -38,6 +38,20 @@ async function loadJson(path) {
   return res.json();
 }
 
+function showSectionError(id) {
+  const empty = $(`${id}Empty`);
+  if (!empty) return;
+  empty.hidden = false;
+  empty.textContent = "This section didn't load. The rest of the page is still here.";
+}
+
+function hideSection(id) {
+  const section = document.getElementById(id);
+  if (section) section.hidden = true;
+  const link = document.querySelector(`.nav-link[href="#${id}"]`);
+  if (link) link.hidden = true;
+}
+
 // ============================================================
 // Theme toggle
 // ============================================================
@@ -45,6 +59,7 @@ async function loadJson(path) {
   const root = document.documentElement;
   const btn = $("themeBtn");
   const icon = $("themeIcon");
+  if (!btn || !icon) return;
 
   root.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
 
@@ -68,14 +83,22 @@ async function loadJson(path) {
 (function initNav() {
   const toggle = $("navToggle");
   const links = $("navLinks");
+  if (!toggle || !links) return;
+
+  function setOpen(open) {
+    links.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
 
   toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", String(open));
+    setOpen(!links.classList.contains("open"));
   });
   links.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => links.classList.remove("open"))
+    a.addEventListener("click", () => setOpen(false))
   );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
 
   const progress = $("scrollProgress");
   const sections = [...document.querySelectorAll("section[id]")];
@@ -83,7 +106,7 @@ async function loadJson(path) {
 
   window.addEventListener("scroll", () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = `${(window.scrollY / Math.max(max, 1)) * 100}%`;
+    if (progress) progress.style.width = `${(window.scrollY / Math.max(max, 1)) * 100}%`;
 
     let current = "";
     for (const s of sections) {
@@ -100,6 +123,7 @@ async function loadJson(path) {
 // ============================================================
 (function initParticles() {
   const canvas = $("bgCanvas");
+  if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (reducedMotion) { canvas.remove(); return; }
 
@@ -177,41 +201,13 @@ async function loadJson(path) {
 })();
 
 // ============================================================
-// Typewriter
-// ============================================================
-(function initTypewriter() {
-  const el = $("typewriter");
-  const phrases = [
-    "Software Engineer",
-    "AI Platform Builder",
-    "RAG & Agent Architect",
-    "Full-Stack Developer",
-    "Observability Enthusiast",
-    "Georgia Tech Certified",
-    "UGA Football Fanatic",
-    "Husband & Dad of Two",
-  ];
-  if (reducedMotion) { el.textContent = phrases[0]; return; }
-
-  let pi = 0, ci = 0, deleting = false;
-
-  function step() {
-    const phrase = phrases[pi];
-    ci += deleting ? -1 : 1;
-    el.textContent = phrase.slice(0, ci);
-
-    let delay = deleting ? 40 : 75;
-    if (!deleting && ci === phrase.length) { delay = 1800; deleting = true; }
-    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; delay = 350; }
-    setTimeout(step, delay);
-  }
-  step();
-})();
-
-// ============================================================
 // Scroll reveal
+// Content stays visible unless this observer actually starts.
 // ============================================================
 (function initReveal() {
+  window.__observeReveal = (el) => el.classList.add("reveal");
+  if (reducedMotion || typeof IntersectionObserver === "undefined") return;
+
   const observer = new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) {
@@ -221,10 +217,13 @@ async function loadJson(path) {
     }
   }, { threshold: 0.12 });
 
-  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+  window.__observeReveal = (el) => {
+    el.classList.add("reveal");
+    observer.observe(el);
+  };
 
-  // Re-observe elements added later (featured/projects/github render async)
-  window.__observeReveal = (el) => { el.classList.add("reveal"); observer.observe(el); };
+  document.documentElement.classList.add("js-reveal");
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 })();
 
 // ============================================================
@@ -252,66 +251,63 @@ function attachTilt(card) {
 }
 
 // ============================================================
-// Skills marquee
-// ============================================================
-(function initMarquee() {
-  const items = [
-    "Python", "TypeScript", "JavaScript", "React", "Node.js", "Express",
-    "Agentic AI", "RAG", "Haystack", "Vector DBs", "LLM Evals", "DuckDB",
-    "SQL", "REST APIs", "Observability", "CI/CD", "Git",
-  ];
-  const half = items.map((t) => `<span>${escapeHtml(t)} <span class="sep">◆</span></span>`).join("");
-  $("marqueeTrack").innerHTML = half + half; // duplicated for seamless loop
-})();
-
-// ============================================================
 // Terminal
 // ============================================================
 (function initTerminal() {
   const output = $("terminalOutput");
   const input = $("terminalInput");
   const body = $("terminalBody");
+  if (!output || !input || !body) return;
   const history = [];
   let historyIdx = -1;
 
   const COMMANDS = {
     help: () => [
       ["accent", "Available commands:"],
-      ["out", "  about      – who is this guy?"],
-      ["out", "  skills     – tech I work with"],
-      ["out", "  projects   – jump to my work"],
-      ["out", "  cfb        – 🏈 my one true weakness"],
-      ["out", "  hobbies    – life outside the editor"],
-      ["out", "  contact    – ways to reach me"],
-      ["out", "  theme      – flip dark/light mode"],
-      ["out", "  whoami     – identity check"],
-      ["out", "  clear      – wipe the screen"],
+      ["out", "  about      who I am"],
+      ["out", "  approach   how I take on a problem"],
+      ["out", "  skills     tools I use"],
+      ["out", "  projects   jump to selected work"],
+      ["out", "  cfb        college football"],
+      ["out", "  hobbies    off the clock"],
+      ["out", "  contact    how to reach me"],
+      ["out", "  theme      flip dark/light mode"],
+      ["out", "  whoami     identity check"],
+      ["out", "  clear      wipe the screen"],
     ],
     about: () => [
-      ["out", "Josh McCormick — software engineer at Tarkenton, based in"],
-      ["out", "Roswell, GA (metro Atlanta)."],
-      ["out", "I build AI-powered enterprise platforms (agentic architectures,"],
-      ["out", "RAG pipelines, LLM evals) and full-stack web apps."],
-      ["out", "Certified in Software Engineering by Georgia Tech."],
-      ["out", "Philosophy: clean UX, boring infrastructure, actionable dashboards."],
+      ["out", "Josh McCormick. Solutions engineer at Tarkenton, based in Georgia."],
+      ["out", "Background in software engineering, consulting, and entrepreneurship."],
+      ["out", "Software engineering bootcamp at Georgia Tech."],
+      ["out", "I like staying with a problem from the first conversation through implementation."],
+    ],
+    approach: () => [
+      ["out", "Understand the problem and the people dealing with it."],
+      ["out", "Look at the options, including ones that aren't custom software."],
+      ["out", "Follow through from planning into implementation and later improvement."],
     ],
     hobbies: () => [
       ["accent", "$ ls ~/life"],
-      ["out", "  ⛳ golf/        – chasing pars"],
-      ["out", "  🏀 basketball/ – pickup games"],
-      ["out", "  💪 gym/        – daily reset"],
-      ["out", "  👨‍👩‍👧‍👦 family/     – wife + 2 kids, the real home team"],
-      ["out", "  🏈 uga/        – see `cfb`"],
+      ["out", "  family/    husband and dad, first"],
+      ["out", "  golf/      improvement disguised as relaxation"],
+      ["out", "  hoops/     pickup basketball"],
+      ["out", "  lifting/   weights"],
+      ["out", "  running/   a work in progress"],
+      ["out", "  uga/       see `cfb`"],
     ],
     skills: () => [
-      ["accent", "$ cat skills.json"],
-      ["out", '{ "ai": ["Agentic AI", "RAG", "Haystack", "Vector DBs", "LLM Evals"],'],
-      ["out", '  "web": ["TypeScript", "React", "Node", "Python", "Express"],'],
-      ["out", '  "data": ["DuckDB", "SQL", "Dashboards", "Observability"] }'],
+      ["accent", "$ cat skills.txt"],
+      ["out", "  Software engineering             TypeScript, React, Node.js, Python"],
+      ["out", "  APIs and integrations"],
+      ["out", "  Data and analytics               SQL"],
+      ["out", "  AI and retrieval systems         RAG"],
+      ["out", "  Infrastructure and observability Azure"],
     ],
     projects: () => {
-      document.querySelector("#projects").scrollIntoView({ behavior: "smooth" });
-      return [["accent", "Navigating to ./projects …"]];
+      document.querySelector("#projects")?.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+      return [["accent", "Opening selected work."]];
     },
     cfb: () => [
       ["accent", "  ▄▄▄▄▄▄▄▄▄"],
@@ -330,13 +326,13 @@ function attachTilt(card) {
       ["out", "linkedin → linkedin.com/in/jmccormick18"],
     ],
     theme: () => {
-      $("themeBtn").click();
+      $("themeBtn")?.click();
       return [["accent", "Theme flipped. Easy on the eyes?"]];
     },
     whoami: () => [["out", "visitor — but you can change that. Try `contact`."]],
     sudo: () => [["warn", "visitor is not in the sudoers file. This incident will be reported. 🚨"]],
     clear: () => { output.innerHTML = ""; return []; },
-    ls: () => [["out", "about.md  skills.json  projects/  featured/  life/  secrets/  🏈"]],
+    ls: () => [["out", "about.md  approach.txt  skills.txt  projects/  featured/  life/  secrets/  🏈"]],
     "cat secrets": () => [["warn", "nice try."]],
   };
 
@@ -360,7 +356,7 @@ function attachTilt(card) {
     if (!cmd) { body.scrollTop = body.scrollHeight; return; }
 
     if (COMMANDS[cmd]) print(COMMANDS[cmd]());
-    else print([["warn", `command not found: ${cmd} — try \`help\``]]);
+    else print([["warn", `command not found: ${cmd}. Try \`help\`.`]]);
   }
 
   input.addEventListener("keydown", (e) => {
@@ -381,9 +377,13 @@ function attachTilt(card) {
 
   body.addEventListener("click", () => input.focus());
 
+  document.querySelectorAll(".terminal-shortcuts button").forEach((btn) => {
+    btn.addEventListener("click", () => run(btn.dataset.cmd || ""));
+  });
+
   print([
-    ["accent", "Welcome to Josh's portfolio shell v2.0.26"],
-    ["out", "Type `help` to see what I can do."],
+    ["accent", "Josh McCormick, solutions engineer."],
+    ["out", "Type `help`, or use a shortcut below."],
     ["out", ""],
   ]);
 })();
@@ -393,35 +393,38 @@ function attachTilt(card) {
 // ============================================================
 function renderFeatured(items) {
   const grid = $("featuredGrid");
+  if (!grid) return;
   grid.innerHTML = "";
 
   if (!Array.isArray(items) || items.length === 0) {
-    $("featuredEmpty").style.display = "block";
+    hideSection("featured");
     return;
   }
-  $("featuredEmpty").style.display = "none";
+  const empty = $("featuredEmpty");
+  if (empty) empty.hidden = true;
 
   for (const f of items) {
     const title = escapeHtml(f.title || "Featured");
     const description = escapeHtml(f.description || "");
     const type = (f.type || "link").toLowerCase();
     const url = (f.url || "").trim();
-    const embed = youTubeEmbedUrl(f.youtube || "");
+    const youtube = (f.youtube || "").trim();
+    const embed = youTubeEmbedUrl(youtube);
     const image = (f.image || "").trim();
 
     let media = "";
     if (embed) {
-      media = `<div class="media-frame"><iframe src="${embed}" title="${title}" loading="lazy"
+      media = `<div class="media-frame"><iframe src="${escapeHtml(embed)}" title="${title}" loading="lazy"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
     } else if (image) {
       media = `<div class="media-frame"><img src="${escapeHtml(image)}" alt="${title}" loading="lazy" /></div>`;
     }
 
-    const links = url
-      ? `<a class="icon-link" href="${escapeHtml(url)}" target="_blank" rel="noreferrer" aria-label="Open link">
-           <i class="bi ${type === "youtube" ? "bi-youtube" : "bi-box-arrow-up-right"}"></i></a>`
-      : "";
+    const links = [
+      youtube ? `<a class="text-link" href="${escapeHtml(youtube)}" target="_blank" rel="noreferrer">Watch</a>` : "",
+      url && url !== youtube ? `<a class="text-link" href="${escapeHtml(url)}" target="_blank" rel="noreferrer">View</a>` : "",
+    ].filter(Boolean).join("");
 
     const card = document.createElement("article");
     card.className = "featured-card";
@@ -432,23 +435,34 @@ function renderFeatured(items) {
       </div>
       ${description ? `<p>${description}</p>` : ""}
       ${media}
-      <div class="card-links">${links}</div>
+      ${links ? `<div class="card-links">${links}</div>` : ""}
     `;
+    card.querySelector("img")?.addEventListener("error", (e) => {
+      e.currentTarget.closest(".media-frame")?.remove();
+    });
     attachSpotlight(card);
     window.__observeReveal(card);
     grid.appendChild(card);
   }
 }
 
+function projectField(label, value) {
+  const text = String(value || "").trim();
+  if (!text) return "";
+  return `<div><dt>${label}</dt><dd>${escapeHtml(text)}</dd></div>`;
+}
+
 function renderProjects(items) {
   const grid = $("projectsGrid");
+  if (!grid) return;
   grid.innerHTML = "";
 
   if (!Array.isArray(items) || items.length === 0) {
-    $("projectsEmpty").style.display = "block";
+    hideSection("projects");
     return;
   }
-  $("projectsEmpty").style.display = "none";
+  const empty = $("projectsEmpty");
+  if (empty) empty.hidden = true;
 
   for (const p of items) {
     const title = escapeHtml(p.title || "Untitled project");
@@ -456,85 +470,31 @@ function renderProjects(items) {
     const href = (p.url || "").trim();
     const repo = (p.repo || "").trim();
     const tags = (Array.isArray(p.tags) ? p.tags : []).slice(0, 8);
+    const fields = [
+      projectField("Challenge", p.challenge),
+      projectField("Contribution", p.contribution),
+      projectField("Takeaway", p.takeaway),
+    ].join("");
 
     const chips = tags.map((t) => `<span class="chip">${escapeHtml(String(t))}</span>`).join("");
     const links = [
-      href ? `<a class="icon-link" href="${escapeHtml(href)}" target="_blank" rel="noreferrer" aria-label="Live site"><i class="bi bi-box-arrow-up-right"></i></a>` : "",
-      repo ? `<a class="icon-link" href="${escapeHtml(repo)}" target="_blank" rel="noreferrer" aria-label="Repository"><i class="bi bi-github"></i></a>` : "",
+      href ? `<a class="text-link" href="${escapeHtml(href)}" target="_blank" rel="noreferrer">View project</a>` : "",
+      repo ? `<a class="text-link" href="${escapeHtml(repo)}" target="_blank" rel="noreferrer">View source</a>` : "",
     ].filter(Boolean).join("");
 
     const card = document.createElement("article");
     card.className = "project-card";
     card.innerHTML = `
-      <div class="project-top">
-        <i class="bi bi-folder2-open folder-icon"></i>
-        <div class="card-links">${links || `<span class="empty-note">No links yet</span>`}</div>
-      </div>
       <h3>${title}</h3>
-      <p>${description}</p>
+      ${description ? `<p class="project-summary">${description}</p>` : ""}
+      ${fields ? `<dl class="project-fields">${fields}</dl>` : ""}
       ${chips ? `<div class="chip-row">${chips}</div>` : ""}
+      ${links ? `<div class="card-links">${links}</div>` : ""}
     `;
     attachSpotlight(card);
     attachTilt(card);
     window.__observeReveal(card);
     grid.appendChild(card);
-  }
-}
-
-// ============================================================
-// Live GitHub stats
-// ============================================================
-async function loadGitHub() {
-  const USER = "jt-mack";
-  try {
-    const [user, repos] = await Promise.all([
-      fetch(`https://api.github.com/users/${USER}`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-      fetch(`https://api.github.com/users/${USER}/repos?sort=pushed&per_page=100`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-    ]);
-
-    const langs = new Set(repos.map((r) => r.language).filter(Boolean));
-    const years = new Date().getFullYear() - new Date(user.created_at).getFullYear();
-    const lastPush = repos.length
-      ? new Date(Math.max(...repos.map((r) => +new Date(r.pushed_at))))
-      : null;
-    const daysAgo = lastPush ? Math.round((Date.now() - lastPush) / 86400000) : null;
-
-    const set = (k, v) => { document.querySelector(`[data-stat="${k}"]`).textContent = v; };
-    set("repos", user.public_repos);
-    set("langs", langs.size);
-    set("years", `${years}+`);
-    set("latest", daysAgo === null ? "–" : daysAgo === 0 ? "today" : `${daysAgo}d ago`);
-
-    const LANG_COLORS = {
-      Python: "#3572A5", TypeScript: "#3178c6", JavaScript: "#f1e05a",
-      CSS: "#663399", HTML: "#e34c26", Go: "#00ADD8", Rust: "#dea584",
-    };
-
-    const wrap = $("ghRepos");
-    wrap.innerHTML = "";
-    for (const r of repos.filter((r) => !r.fork).slice(0, 6)) {
-      const a = document.createElement("a");
-      a.className = "gh-repo";
-      a.href = r.html_url;
-      a.target = "_blank";
-      a.rel = "noreferrer";
-      a.innerHTML = `
-        <span class="gh-repo-name"><i class="bi bi-git"></i> ${escapeHtml(r.name)}</span>
-        <span class="gh-repo-desc">${escapeHtml(r.description || "No description (yet).")}</span>
-        <span class="gh-repo-meta">
-          ${r.language ? `<span><span class="lang-dot" style="background:${LANG_COLORS[r.language] || "var(--accent)"}"></span>${escapeHtml(r.language)}</span>` : ""}
-          <span><i class="bi bi-star"></i> ${r.stargazers_count}</span>
-          <span><i class="bi bi-clock-history"></i> ${new Date(r.pushed_at).toLocaleDateString(undefined, { month: "short", year: "numeric" })}</span>
-        </span>
-      `;
-      window.__observeReveal(a);
-      wrap.appendChild(a);
-    }
-  } catch (e) {
-    console.warn("GitHub API unavailable:", e);
-    $("ghStats").innerHTML = `<div class="empty-note" style="grid-column: 1 / -1;">
-      GitHub stats unavailable right now — <a href="https://github.com/${USER}" target="_blank" rel="noreferrer">see the real thing</a>.
-    </div>`;
   }
 }
 
@@ -558,6 +518,18 @@ async function loadGitHub() {
   const UGA_COLORS = ["#ba0c2f", "#000000", "#ffffff"];
 
   function footballRain() {
+    const banner = document.createElement("div");
+    banner.className = "football";
+    banner.textContent = "GO DAWGS! 🐾";
+    Object.assign(banner.style, {
+      left: "50%", top: "40%", transform: "translateX(-50%)", fontSize: "3rem",
+      fontFamily: "var(--font-mono)", fontWeight: "700", color: "#ba0c2f",
+      animation: "none",
+      textShadow: "0 2px 0 #000, 0 4px 30px rgba(0,0,0,.6), 0 0 2px #fff",
+    });
+    document.body.appendChild(banner);
+    setTimeout(() => banner.remove(), 2600);
+    if (reducedMotion) return;
     for (let i = 0; i < 30; i++) {
       const ball = document.createElement("div");
       ball.className = "football";
@@ -586,17 +558,6 @@ async function loadGitHub() {
       document.body.appendChild(confetti);
       setTimeout(() => confetti.remove(), 6000);
     }
-    const banner = document.createElement("div");
-    banner.className = "football";
-    banner.textContent = "GO DAWGS! 🐾";
-    Object.assign(banner.style, {
-      left: "50%", top: "40%", transform: "translateX(-50%)", fontSize: "3rem",
-      fontFamily: "var(--font-mono)", fontWeight: "700", color: "#ba0c2f",
-      animation: "none",
-      textShadow: "0 2px 0 #000, 0 4px 30px rgba(0,0,0,.6), 0 0 2px #fff",
-    });
-    document.body.appendChild(banner);
-    setTimeout(() => banner.remove(), 2600);
   }
 })();
 
@@ -608,22 +569,21 @@ document.querySelectorAll(".skill-card").forEach(attachSpotlight);
 // ============================================================
 // Footer year + boot
 // ============================================================
-$("year").textContent = new Date().getFullYear();
+const yearEl = $("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 (async function boot() {
   try {
     renderFeatured(await loadJson("./assets/js/data/featured.json"));
   } catch (e) {
     console.warn(e);
-    $("featuredEmpty").style.display = "block";
+    showSectionError("featured");
   }
 
   try {
     renderProjects(await loadJson("./assets/js/data/projects.json"));
   } catch (e) {
     console.warn(e);
-    $("projectsEmpty").style.display = "block";
+    showSectionError("projects");
   }
-
-  loadGitHub();
 })();
