@@ -285,7 +285,7 @@ a:hover { text-decoration-color: var(--red); }
   font-style: italic;
   font-size: clamp(1.2rem, 1rem + 0.9vw, 1.55rem);
   line-height: 1.35;
-  max-width: 22ch;
+  max-width: 40ch;
   margin: 0 0 22px;
   color: var(--ink);
 }
@@ -606,7 +606,7 @@ html.js-reveal .reveal.visible {
     max-width: min(100%, 250px);
     aspect-ratio: 4 / 5;
   }
-  .hero-line { max-width: 28ch; margin-bottom: 16px; }
+  .hero-line { max-width: 40ch; margin-bottom: 16px; }
   .hero-lead { margin-bottom: 22px; }
 
   .section { padding: 72px 0; }

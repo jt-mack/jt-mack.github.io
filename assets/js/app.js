@@ -139,9 +139,7 @@ function renderProjects(items) {
     const repo = (p.repo || "").trim();
     const tags = (Array.isArray(p.tags) ? p.tags : []).slice(0, 8);
     const fields = [
-      projectField("Challenge", p.challenge),
-      projectField("Contribution", p.contribution),
-      projectField("Takeaway", p.takeaway),
+      projectField("What I did", p.contribution),
     ].join("");
     const tagLine = tags.map((t) => escapeHtml(String(t))).join(" · ");
     const links = [

@@ -1,10 +1,8 @@
 [
   {
     "title": "pipIQ",
-    "description": "An AI-powered platform for working with organizational knowledge while protecting sensitive information.",
-    "challenge": "Make AI useful for internal documents, with privacy, data access, and accuracy treated as part of the work.",
-    "contribution": "Development of the platform, including retrieval workflows, agent behavior, privacy protections, and application design.",
-    "takeaway": "Useful AI takes more than connecting a model to an application.",
+    "description": "An AI platform for working with a company's own knowledge while protecting sensitive information. The hard part is making that useful: retrieval, who can see what, and accuracy.",
+    "contribution": "I worked on the platform, including retrieval workflows, agent behavior, privacy protections, and the application design.",
     "url": "https://pipiq.com/",
     "tags": [
       "AI engineering",
@@ -15,10 +13,8 @@
   },
   {
     "title": "College Football Stats",
-    "description": "A passion project built around making college football information easier to explore in one place.",
-    "challenge": "Checking multiple sites for team records, games, and player statistics was unnecessarily cumbersome.",
-    "contribution": "Designed and built a web application that brings these statistics into one experience.",
-    "takeaway": "Some of the most enjoyable projects start with a problem you personally want solved.",
+    "description": "A project I built so team records, games, and player stats could live in one place. Checking several sites for a single question had gotten cumbersome.",
+    "contribution": "I designed and built the web application.",
     "url": "https://cfb-stats.onrender.com/",
     "repo": "https://github.com/jt-mack/cfb_stats",
     "tags": [
