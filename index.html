@@ -1,66 +1,74 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#F7F5EF" />
     <title>Josh McCormick | Solutions Engineer</title>
     <meta name="description"
         content="Josh McCormick, a Solutions Engineer with a software engineering background, helping people solve business problems through practical technology." />
     <meta property="og:title" content="Josh McCormick | Solutions Engineer" />
     <meta property="og:description"
         content="Josh McCormick, a Solutions Engineer with a software engineering background, helping people solve business problems through practical technology." />
-    <meta property="og:image" content="./assets/images/me.jpg" />
-    <link rel="icon" href="./assets/images/me_icon.jpg" />
+    <meta property="og:image" content="https://jt-mack.github.io/assets/images/hero.jpg" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="./assets/styles/main.css" />
 </head>
 
 <body>
-    <!-- Interactive particle constellation -->
-    <canvas id="bgCanvas" aria-hidden="true"></canvas>
-
-    <!-- Scroll progress -->
+    <a class="skip-link" href="#main">Skip to content</a>
     <div id="scrollProgress" aria-hidden="true"></div>
 
-    <nav id="siteNav">
-        <div class="nav-inner">
-            <a class="brand" href="#top">
-                <span class="brand-bracket">&lt;</span>jm<span class="brand-bracket">/&gt;</span>
-            </a>
-            <button id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
-                <i class="bi bi-list"></i>
-            </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">How I work</a>
-                <a href="#projects" class="nav-link">Work</a>
-                <a href="#featured" class="nav-link">Featured</a>
+    <header id="siteNav">
+        <div class="nav-inner wrap">
+            <a class="brand" href="#top">josh<span class="brand-dot">.</span></a>
+            <button id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks">Menu</button>
+            <nav class="nav-links" id="navLinks" aria-label="Primary">
+                <a href="#approach" class="nav-link">Approach</a>
+                <a href="#work" class="nav-link">Work</a>
                 <a href="#life" class="nav-link">Life</a>
-                <button id="themeBtn" type="button" aria-label="Toggle theme">
-                    <i id="themeIcon" class="bi bi-moon-stars"></i>
-                </button>
-            </div>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <main id="top">
-        <!-- ===== Hero ===== -->
-        <section class="hero" id="about">
-            <div class="hero-grid">
+    <main id="main">
+        <!--
+          Photography
+          Hero uses a web-optimized crop of the existing studio portrait
+          (assets/images/hero.jpg, 1400×2099, 2:3). A more relaxed environmental
+          portrait would serve this layout better: natural light, warm or
+          neutral surroundings, 1600×2400 (2:3) or 1600×2000 (4:5).
+          Life section: optional candid, 1600×1067 (3:2). Do not use stock
+          or generated people as stand-ins for Josh or his family.
+        -->
+
+        <section class="hero" id="top">
+            <div class="wrap hero-grid">
+                <figure class="hero-portrait">
+                    <img
+                        src="./assets/images/hero.jpg"
+                        srcset="./assets/images/hero-sm.jpg 800w, ./assets/images/hero.jpg 1400w"
+                        sizes="(max-width: 720px) 92vw, 42vw"
+                        width="1400"
+                        height="2099"
+                        fetchpriority="high"
+                        alt="Josh McCormick, standing and smiling in a brown jacket and white shirt"
+                    />
+                </figure>
+
                 <div class="hero-text">
-                    <p class="hero-kicker mono">// hello world, I'm</p>
-                    <h1 class="hero-name">Josh <span class="gradient-text">McCormick</span></h1>
-                    <p class="hero-role mono">
-                        <span class="prompt" aria-hidden="true">&gt;</span> Solutions Engineer<span
-                            class="cursor-blink" aria-hidden="true">_</span>
-                    </p>
+                    <p class="hero-kicker">Solutions engineer</p>
+                    <h1>Josh McCormick</h1>
                     <p class="hero-line">I like solving problems. Sometimes that involves writing code.</p>
                     <p class="hero-lead">
                         I've worked in software engineering, consulting, and entrepreneurship. I like getting to know
@@ -69,206 +77,143 @@
                             target="_blank" rel="noreferrer">Tarkenton</a>, based in Georgia.
                     </p>
                     <div class="hero-actions">
-                        <a class="btn btn-primary" href="#projects">See my work <i class="bi bi-arrow-right"></i></a>
-                        <a class="btn btn-ghost" href="mailto:josh.mccormick81@gmail.com"><i class="bi bi-envelope"></i>
-                            Get in touch</a>
-                    </div>
-                    <div class="hero-socials">
-                        <a href="https://github.com/jt-mack" target="_blank" rel="noreferrer" title="GitHub"
-                            aria-label="GitHub"><i class="bi bi-github"></i></a>
-                        <a href="https://www.linkedin.com/in/jmccormick18/" target="_blank" rel="noreferrer"
-                            title="LinkedIn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                        <a href="mailto:josh.mccormick81@gmail.com" title="Email" aria-label="Email"><i
-                                class="bi bi-envelope"></i></a>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <div class="portrait-wrap">
-                        <div class="portrait-glow" aria-hidden="true"></div>
-                        <img id="mainImage" src="./assets/images/me_no_background.png" alt="Josh McCormick"
-                            onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='grid';" />
-                        <div id="avatarFallback" class="avatar-fallback" style="display:none;"><span>JM</span></div>
-                        <div class="orbit orbit-1 mono" aria-hidden="true">GA</div>
-                        <div class="orbit orbit-2 mono" aria-hidden="true">{ }</div>
-                        <div class="orbit orbit-3" aria-hidden="true">🏈</div>
+                        <a class="btn btn-primary" href="#work">See my work</a>
+                        <a class="btn btn-text" href="#contact">Get in touch</a>
                     </div>
                 </div>
             </div>
-            <a class="scroll-hint" href="#skills" aria-label="How I work"><i
-                    class="bi bi-chevron-double-down"></i></a>
         </section>
 
-        <!-- ===== How I work ===== -->
-        <section class="section" id="skills">
-            <div class="section-head reveal">
-                <h2><span class="mono section-num">01.</span> How I work</h2>
-                <p class="section-sub">The way I like to take on a problem.</p>
-            </div>
+        <section class="section approach" id="approach">
+            <div class="wrap">
+                <div class="approach-intro reveal">
+                    <p class="eyebrow">How I work</p>
+                    <h2>The first idea isn't always the right solution.</h2>
+                    <p class="section-lead">
+                        I like getting to know the people and processes behind a problem before deciding what needs to
+                        be built.
+                    </p>
+                </div>
 
-            <div class="skill-cards">
-                <article class="skill-card reveal spotlight-card">
-                    <div class="skill-icon"><i class="bi bi-people"></i></div>
-                    <h3>Start with the people</h3>
-                    <p>I like getting to know the people and processes behind a problem before deciding what needs to
-                        be built. The first idea isn't always the right solution.</p>
-                </article>
-                <article class="skill-card reveal spotlight-card">
-                    <div class="skill-icon"><i class="bi bi-signpost-split"></i></div>
-                    <h3>Find the practical path</h3>
-                    <p>Sometimes the answer is custom software. Sometimes it's an integration, a better process, or a
-                        tool that already exists. I'm more interested in the outcome than the technology we use to
-                        get there.</p>
-                </article>
-                <article class="skill-card reveal spotlight-card">
-                    <div class="skill-icon"><i class="bi bi-diagram-3"></i></div>
-                    <h3>Connect the dots</h3>
-                    <p>I enjoy working across business needs, technical constraints, data, and user experience. I also
-                        look for opportunities beyond the immediate problem.</p>
-                </article>
-                <article class="skill-card reveal spotlight-card">
-                    <div class="skill-icon"><i class="bi bi-check2-circle"></i></div>
-                    <h3>Own the outcome</h3>
-                    <p>I enjoy taking an idea from early discovery and planning through development, implementation,
-                        and ongoing improvement.</p>
-                </article>
-            </div>
+                <ol class="principles">
+                    <li class="reveal">
+                        <h3>Start with the people</h3>
+                        <p>I start by understanding the people closest to the work, and the process they're working
+                            inside, before deciding what should be built.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Find the practical path</h3>
+                        <p>Sometimes the answer is custom software. Sometimes it's an integration, a better process, or
+                            a tool that already exists. I'm more interested in the outcome than the technology we use to
+                            get there.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Connect the dots</h3>
+                        <p>I enjoy working across business needs, technical constraints, data, and user experience. I
+                            also look for opportunities beyond the immediate problem.</p>
+                    </li>
+                    <li class="reveal">
+                        <h3>Own the outcome</h3>
+                        <p>I enjoy taking an idea from early discovery and planning through development, implementation,
+                            and ongoing improvement.</p>
+                    </li>
+                </ol>
 
-            <div class="capabilities reveal" aria-label="Technical capabilities">
-                <ul class="capability-list">
-                    <li>
-                        <span class="capability-name">Software engineering</span>
-                        <span class="chip">TypeScript</span>
-                        <span class="chip">React</span>
-                        <span class="chip">Node.js</span>
-                        <span class="chip">Python</span>
+                <dl class="capabilities reveal">
+                    <div>
+                        <dt>Software engineering</dt>
+                        <dd>TypeScript, React, Node.js, Python</dd>
+                    </div>
+                    <div>
+                        <dt>APIs &amp; integrations</dt>
+                    </div>
+                    <div>
+                        <dt>Data &amp; analytics</dt>
+                        <dd>SQL</dd>
+                    </div>
+                    <div>
+                        <dt>AI &amp; retrieval systems</dt>
+                        <dd>RAG</dd>
+                    </div>
+                    <div>
+                        <dt>Infrastructure &amp; observability</dt>
+                        <dd>Azure</dd>
+                    </div>
+                </dl>
+
+                <p class="work-note reveal">
+                    I started out in GIS, data analysis, and consulting for local governments before moving into
+                    software development. Along the way, I co-owned a software business and led development teams. I
+                    also completed a software engineering bootcamp at Georgia Tech.
+                </p>
+            </div>
+        </section>
+
+        <section class="section work" id="work">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Selected work</p>
+                    <h2>Two things I can show publicly.</h2>
+                </div>
+                <div id="projectsGrid" class="projects"></div>
+                <p id="projectsEmpty" class="empty-note" hidden>
+                    This section didn't load. The rest of the page is still here.
+                </p>
+
+                <div class="notes-head reveal">
+                    <p class="eyebrow">Conversations</p>
+                    <h2>A few things I've said out loud.</h2>
+                </div>
+                <div id="featuredGrid" class="notes"></div>
+                <p id="featuredEmpty" class="empty-note" hidden>
+                    This section didn't load. The rest of the page is still here.
+                </p>
+            </div>
+        </section>
+
+        <section class="section life" id="life">
+            <div class="wrap life-grid">
+                <div class="life-intro reveal">
+                    <p class="eyebrow">Off the clock</p>
+                    <h2>Work is important. Being a husband and dad comes first.</h2>
+                    <p>
+                        Outside of work, I tend to turn whatever I'm interested in into something competitive.
+                    </p>
+                </div>
+                <ul class="interests">
+                    <li class="reveal">
+                        <h3>Golf</h3>
+                        <p>An endless pursuit of improvement disguised as a relaxing hobby.</p>
                     </li>
-                    <li>
-                        <span class="capability-name">APIs &amp; integrations</span>
+                    <li class="reveal">
+                        <h3>Georgia football</h3>
+                        <p>Fall Saturdays are spoken for.</p>
                     </li>
-                    <li>
-                        <span class="capability-name">Data &amp; analytics</span>
-                        <span class="chip">SQL</span>
-                    </li>
-                    <li>
-                        <span class="capability-name">AI &amp; retrieval systems</span>
-                        <span class="chip">RAG</span>
-                    </li>
-                    <li>
-                        <span class="capability-name">Infrastructure &amp; observability</span>
-                        <span class="chip">Azure</span>
+                    <li class="reveal">
+                        <h3>Fitness</h3>
+                        <p>Lifting weights, playing basketball, and trying to convince myself I'm becoming a runner.</p>
                     </li>
                 </ul>
             </div>
-
-            <p class="work-note reveal">
-                I started out in GIS, data analysis, and consulting for local governments before moving into software
-                development. Along the way, I co-owned a software business and led development teams. I also completed
-                a software engineering bootcamp at Georgia Tech.
-            </p>
         </section>
-
-        <!-- ===== Selected work ===== -->
-        <section class="section" id="projects">
-            <div class="section-head reveal">
-                <h2><span class="mono section-num">02.</span> Selected work</h2>
-                <p class="section-sub">Two things I can show publicly.</p>
-            </div>
-            <div id="projectsGrid" class="projects-grid"></div>
-            <p id="projectsEmpty" class="empty-note" hidden>
-                This section didn't load. The rest of the page is still here.
-            </p>
-        </section>
-
-        <!-- ===== Featured ===== -->
-        <section class="section" id="featured">
-            <div class="section-head reveal">
-                <h2><span class="mono section-num">03.</span> Featured</h2>
-                <p class="section-sub">A technology-partner conversation, and a note on writing code with AI.</p>
-            </div>
-            <div id="featuredGrid" class="featured-grid"></div>
-            <p id="featuredEmpty" class="empty-note" hidden>
-                This section didn't load. The rest of the page is still here.
-            </p>
-        </section>
-
-        <!-- ===== Off the clock ===== -->
-        <section class="section" id="life">
-            <div class="section-head reveal">
-                <h2><span class="mono section-num">04.</span> Off the clock</h2>
-                <p class="section-sub">Work is important to me, but being a husband and dad comes first. Outside of
-                    work, I tend to turn whatever I'm interested in into something competitive.</p>
-            </div>
-            <div class="fact-grid">
-                <article class="fact-card reveal spotlight-card">
-                    <div class="fact-icon"><i class="bi bi-flag"></i></div>
-                    <h3>Golf</h3>
-                    <p>An endless pursuit of improvement disguised as a relaxing hobby.</p>
-                </article>
-                <article class="fact-card reveal spotlight-card fact-uga">
-                    <div class="fact-icon">🐶</div>
-                    <h3>Go Dawgs</h3>
-                    <p>Fall Saturdays are spoken for.</p>
-                </article>
-                <article class="fact-card reveal spotlight-card">
-                    <div class="fact-icon"><i class="bi bi-heart-pulse"></i></div>
-                    <h3>Fitness</h3>
-                    <p>Lifting weights, playing basketball, and trying to convince myself I'm becoming a runner.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- ===== Terminal ===== -->
-        <section class="section" id="terminal">
-            <div class="section-head reveal">
-                <h2><span class="mono section-num">05.</span> Talk to my terminal</h2>
-                <p class="section-sub">Optional. Type <code>help</code>, or use a shortcut.</p>
-            </div>
-            <div class="terminal reveal" id="terminalWindow">
-                <div class="terminal-bar">
-                    <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span
-                        class="dot dot-green"></span>
-                    <span class="terminal-title mono">josh@jt-mack: ~/portfolio</span>
-                </div>
-                <div class="terminal-body mono" id="terminalBody">
-                    <div id="terminalOutput"></div>
-                    <div class="terminal-input-row">
-                        <span class="prompt">josh@jt-mack:~$</span>
-                        <input id="terminalInput" type="text" autocomplete="off" spellcheck="false"
-                            aria-label="Terminal input" />
-                    </div>
-                </div>
-                <div class="terminal-shortcuts" role="group" aria-label="Command shortcuts">
-                    <button type="button" data-cmd="about">about</button>
-                    <button type="button" data-cmd="approach">approach</button>
-                    <button type="button" data-cmd="projects">projects</button>
-                    <button type="button" data-cmd="cfb">cfb</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== Footer ===== -->
-        <footer class="site-footer">
-            <div class="footer-cta reveal">
-                <h2>Say hello</h2>
-                <p>Happy to talk about a problem worth solving, something you're building, or a college football hot
-                    take.</p>
-                <a class="btn btn-primary" href="mailto:josh.mccormick81@gmail.com"><i class="bi bi-envelope"></i> Get
-                    in touch</a>
-            </div>
-            <div class="footer-meta">
-                <span>© <span id="year"></span> Josh McCormick</span>
-                <span class="mono footer-hint">psst… try the Konami code <span class="mono">↑↑↓↓←→←→ba</span></span>
-                <div class="footer-socials">
-                    <a href="https://github.com/jt-mack" target="_blank" rel="noreferrer" aria-label="GitHub"><i
-                            class="bi bi-github"></i></a>
-                    <a href="https://www.linkedin.com/in/jmccormick18/" target="_blank" rel="noreferrer"
-                        aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                    <a href="mailto:josh.mccormick81@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
-                </div>
-            </div>
-        </footer>
     </main>
+
+    <footer class="contact" id="contact">
+        <div class="wrap contact-inner">
+            <p class="eyebrow">Contact</p>
+            <h2>Let's talk.</h2>
+            <p class="contact-lead">
+                Happy to talk about a problem worth solving, something you're building, or a college football hot take.
+                Consulting, entrepreneurial collaboration, and interesting conversations are all fair game.
+            </p>
+            <a class="contact-email" href="mailto:josh.mccormick81@gmail.com">josh.mccormick81@gmail.com</a>
+            <div class="contact-links">
+                <a href="https://www.linkedin.com/in/jmccormick18/" target="_blank" rel="noreferrer">LinkedIn</a>
+                <a href="https://github.com/jt-mack" target="_blank" rel="noreferrer">GitHub</a>
+            </div>
+            <p class="copyright">© <span id="year"></span> Josh McCormick</p>
+        </div>
+    </footer>
 
     <script src="./assets/js/app.js"></script>
 </body>
