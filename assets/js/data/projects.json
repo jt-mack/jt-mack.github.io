@@ -1,27 +1,15 @@
 [
   {
     "title": "pipIQ",
-    "description": "An AI platform for working with a company's own knowledge while protecting sensitive information. The hard part is making that useful: retrieval, who can see what, and accuracy.",
-    "contribution": "I worked on the platform, including retrieval workflows, agent behavior, privacy protections, and the application design.",
+    "description": "AI for a company's own knowledge, with the sensitive parts kept private.",
     "url": "https://pipiq.com/",
-    "tags": [
-      "AI engineering",
-      "solution architecture",
-      "data privacy",
-      "RAG"
-    ]
+    "image": "./assets/images/pipiq.png"
   },
   {
     "title": "College Football Stats",
-    "description": "A project I built so team records, games, and player stats could live in one place. Checking several sites for a single question had gotten cumbersome.",
-    "contribution": "I designed and built the web application.",
+    "description": "Team records, games, and player stats in one place.",
     "url": "https://cfb-stats.onrender.com/",
     "repo": "https://github.com/jt-mack/cfb_stats",
-    "tags": [
-      "React",
-      "Node.js",
-      "Express",
-      "data integration"
-    ]
+    "image": "./assets/images/cfb-stats.png"
   }
 ]

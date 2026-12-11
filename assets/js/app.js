@@ -114,12 +114,6 @@ function hideBlock(id) {
   document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 })();
 
-function projectField(label, value) {
-  const text = String(value || "").trim();
-  if (!text) return "";
-  return `<div><dt>${label}</dt><dd>${escapeHtml(text)}</dd></div>`;
-}
-
 function renderProjects(items) {
   const grid = $("projectsGrid");
   if (!grid) return;
@@ -132,32 +126,28 @@ function renderProjects(items) {
   const empty = $("projectsEmpty");
   if (empty) empty.hidden = true;
 
-  items.forEach((p, index) => {
+  items.forEach((p) => {
     const title = escapeHtml(p.title || "Untitled project");
     const description = escapeHtml(p.description || "");
     const href = (p.url || "").trim();
     const repo = (p.repo || "").trim();
-    const tags = (Array.isArray(p.tags) ? p.tags : []).slice(0, 8);
-    const fields = [
-      projectField("What I did", p.contribution),
-    ].join("");
-    const tagLine = tags.map((t) => escapeHtml(String(t))).join(" · ");
+    const image = (p.image || "").trim();
     const links = [
       href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noreferrer">View project</a>` : "",
       repo ? `<a href="${escapeHtml(repo)}" target="_blank" rel="noreferrer">View source</a>` : "",
     ].filter(Boolean).join("");
 
     const article = document.createElement("article");
-    article.className = index === 0 ? "project project--lead" : "project project--secondary";
+    article.className = "project";
     article.innerHTML = `
-      <div class="project-main">
-        <h3>${title}</h3>
-        ${description ? `<p class="project-summary">${description}</p>` : ""}
-        ${tagLine ? `<p class="project-tags">${tagLine}</p>` : ""}
-        ${links ? `<div class="project-links">${links}</div>` : ""}
-      </div>
-      ${fields ? `<dl class="project-fields">${fields}</dl>` : ""}
+      ${image ? `<div class="project-media"><img src="${escapeHtml(image)}" alt="${title} screenshot"></div>` : ""}
+      <h3>${title}</h3>
+      ${description ? `<p class="project-summary">${description}</p>` : ""}
+      ${links ? `<div class="project-links">${links}</div>` : ""}
     `;
+    article.querySelector("img")?.addEventListener("error", (e) => {
+      e.currentTarget.closest(".project-media")?.remove();
+    });
     window.__observeReveal(article);
     grid.appendChild(article);
   });
